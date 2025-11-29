@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit City</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <a th:href="@{/cities}">Back to List</a>
+
+    <h3>Edit City</h3>
+
+    <form th:action="@{|/cities/${id}/edit|}" th:object="${cityForm}" method="post">
+        <div>
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" />
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div>
+            <label>Is Capital:</label>
+            <input type="checkbox" th:field="*{capital}" />
+        </div>
+
+        <div th:if="${duplicatedName}" style="color:red;">
+            <p th:text="${duplicatedName}"></p>
+        </div>
+
+        <button type="submit">Update City</button>
+    </form>
+</body>
+</html>

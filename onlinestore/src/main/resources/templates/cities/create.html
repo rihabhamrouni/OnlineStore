@@ -1,0 +1,31 @@
+<!-- templates/cities/create.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create City</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <a th:href="@{/cities}">Back to List</a>
+
+    <h3>Create a New City</h3>
+
+    <form th:action="@{/cities/create}" th:object="${cityForm}" method="post">
+        <div>
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" />
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div>
+            <label>Is Capital:</label>
+            <input type="checkbox" th:field="*{capital}" />
+        </div>
+
+        <div th:if="${duplicatedName}" style="color:red;">
+            <p th:text="${duplicatedName}"></p>
+        </div>
+
+        <button type="submit">Add City</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!-- templates/cities/list.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>City List</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <a th:href="@{/}">Back</a>
+    <h3>City List</h3>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Capital</th>
+            <th>Actions</th>
+        </tr>
+        <th:block th:each="city, state : ${cities}">
+            <tr th:style="${state.odd} ? 'background-color:#D5B69A' : 'background-color:#9AB7D5'">
+                <td th:text="${city.name}"></td>
+                <td th:text="${city.capital} ? 'Yes' : 'No'"></td>
+                <td>
+                    <form th:action="@{|/cities/${city.id}/edit|}" method="get">
+                        <button type="submit">Edit</button>
+                    </form>
+                    <form th:action="@{|/cities/${city.id}/delete|}" method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </th:block>
+    </table>
+    <a th:href="@{/cities/create}" class="add-button">Add City</a>
+</body>
+</html>
